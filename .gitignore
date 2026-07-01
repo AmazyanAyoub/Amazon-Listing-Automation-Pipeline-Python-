@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.env
+.venv
+venv/
+*.log
+data/
+input/
+Output/
+Templates/
+images/
+wallbuddy_venv
+
+
+*.ipynb
