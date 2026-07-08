@@ -12,6 +12,8 @@ How it works:
 from __future__ import annotations
 import os
 from PIL import Image  
+from urllib.parse import quote
+
 
 
 # ── S3 / placeholder ──────────────────────────────────────────────────────────
@@ -167,10 +169,10 @@ COUNTS = {
 }
 
 # marketplace -> its country infographic
-# MARKET_INFO = {
-#     "US": "USA", "UK": "UK", "DE": "GERMANY", "FR": "FRANCE",
-#     "IT": "ITALY", "ES": "SPAIN", "CA": "USA",
-# }
+MARKET_INFO = {
+    "US": "USA", "UK": "UK", "DE": "GERMANY", "FR": "FRANCE",
+    "IT": "ITALY", "ES": "SPAIN", "CA": "USA",
+}
 
 MARKET_INFO = {
     "US": "USA", "UK": "UK",
@@ -595,8 +597,9 @@ LETTERS = "ABCDEFGHIJKLMNOP"
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 def _url(sku: str, *path: str) -> str:
-    encoded = "/".join(p.replace(" ", "%20") for p in path)
-    return f"https://{PLACEHOLDER}.s3.{REGION}.amazonaws.com/{sku}/{encoded}"
+    encoded_sku  = quote(sku)
+    encoded_path = "/".join(quote(p) for p in path)
+    return f"https://{PLACEHOLDER}.s3.{REGION}.amazonaws.com/{encoded_sku}/{encoded_path}"
 
 
 def _scan_input_skus() -> list[str]:

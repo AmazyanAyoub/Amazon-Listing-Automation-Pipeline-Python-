@@ -302,6 +302,8 @@ def render(layer, canvas, W, H, ax, ay, new_art, mode):
         # framed PSDs: skip transparent/black-trace overlays
         if mode == "multiply" and lyr.name in ("Layer 12", "Layer 13", "Layer 14"):
             continue
+        if mode == "gallery_info" and lyr.name in ("Layer 13", "Layer 14"):
+            continue
         # unframed infographics: remove magnifier circle
         if mode == "unframed" and lyr.name in ("Shape 1", "Ellipse 1"):
             continue
@@ -535,7 +537,7 @@ def render_frame_artboard(ab, new_art, art_path, cfg, is_info):
                 for c in l: _hide_poster(c)
         for l in ab: _hide_poster(l)
 
-    flat = render_artboard(ab, new_art, "multiply")
+    flat = render_artboard(ab, new_art, "gallery_info")
     flat = flat.resize((flat.width * PSD_SCALE, flat.height * PSD_SCALE), Image.LANCZOS)
     slot  = scale_slot(GALLERY_COORDS[orient][norm(ab.name)], PSD_SCALE)
     final = overlay_cube(flat, art_path, slot)
@@ -638,7 +640,8 @@ def _generate_frames_for_image(img_path, img_stem):
         for name in cfg["infos"]:
             fresh = PSDImage.open(cfg["path"])
             fresh_norm_boards = {norm(ab.name): ab for ab in fresh}
-            ab_info = fresh_norm_boards.get(norm(name))
+            source_name = "UK" if norm(name) == norm("NO TAG") else name
+            ab_info = fresh_norm_boards.get(norm(source_name))
             if ab_info is None: continue
             out_n += 1
             try:

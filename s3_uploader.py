@@ -14,8 +14,8 @@ import sys
 import boto3
 from botocore.exceptions import ClientError, NoCredentialsError
 from dotenv import load_dotenv
-
-from catalog import get_products, PLACEHOLDER, REGION as CATALOG_REGION
+from urllib.parse import quote
+from catalog import PLACEHOLDER, REGION as CATALOG_REGION
 
 load_dotenv()
 
@@ -53,12 +53,11 @@ def upload_file(s3, local_path: str, s3_key: str) -> str | None:
             local_path, S3_BUCKET, s3_key,
             ExtraArgs={"ContentType": "image/jpeg"},
         )
-        encoded_key = s3_key.replace(" ", "%20")
+        encoded_key = quote(s3_key)
         return f"https://{S3_BUCKET}.s3.{AWS_REGION}.amazonaws.com/{encoded_key}"
     except (ClientError, NoCredentialsError) as e:
         print(f"  ERROR uploading {s3_key}: {e}")
         return None
-
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
